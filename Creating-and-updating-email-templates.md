@@ -8,3 +8,17 @@ The email templates are managed manually. Check out [the English recommitment re
 Text surrounded by two curly braces, such as {{fromname}} are variables which are filled in with data from the API call, in this case, determined by the TemplateData key in the params variable, on the sendTemplatedEmail function in [reply.js](https://github.com/GroundwireDevs/commitment-form-processor/blob/prod/src/reply.js).
 
 When you need to change the text, be sure to change both HtmlPart and TextPart accordingly.
+
+### Create an email template
+
+1. [Install AWS CLI](http://docs.aws.amazon.com/cli/latest/userguide/installing.html)
+2. [Configure AWS CLI](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html), setting the region to to the same region that the CloudFormation stack has or will be deployed to.
+3. Clone the commitment-form-processor repository.
+4. From the responses directory, run `aws ses create-template --cli-input-json file://EnRecommitmentResponse.json`, replacing the filename for the template file that you wish to create.
+
+### Update an email template
+
+1. [Install AWS CLI](http://docs.aws.amazon.com/cli/latest/userguide/installing.html)
+2. [Configure AWS CLI](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html), setting the region to to the same region that the CloudFormation stack has or will be deployed to.
+3. Clone the commitment-form-processor repository.
+4. From the responses directory, run `aws ses update-template --cli-input-json file://EnRecommitmentResponse.json`, replacing the filename for the template file that you wish to update.
