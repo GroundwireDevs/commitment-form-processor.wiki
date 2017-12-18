@@ -5,7 +5,7 @@ The email templates are managed manually. Check out [the English recommitment re
 * HtmlPart: The body of the email in HTML. Both HtmlPart and TextPart should be included to maximize compatibility.
 * TextPart: The body of the email in plaintext. Both HtmlPart and TextPart should be included to maximize compatibility.
 
-Text surrounded by two curly braces, such as {{fromname}} are variables which are filled in with data from the API call, in this case, determined by the TemplateData key in the params variable, on the sendTemplatedEmail function in [reply.js](https://github.com/GroundwireDevs/commitment-form-processor/blob/prod/src/reply.js).
+Text surrounded by two curly braces, such as {{fromname}} are variables which are filled in with data from the API call, in this case, determined by the TemplateData key in the params variable, on the sendTemplatedEmail function in [reply.js](https://github.com/GroundwireDevs/commitment-form-processor/blob/prod/src/reply.js). Currently, only the {{fromname}} variable can be used, and is set in template-map.json
 
 When you need to change the text, be sure to change both HtmlPart and TextPart accordingly.
 
